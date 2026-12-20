@@ -1,81 +1,238 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="theme-color" content="#142b45">
   <title>BUS RECORD</title>
+
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f3f6fa;
-      color: #172b43;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f1f4f8;
+      font-family: Arial, "Noto Sans JP", sans-serif;
+      color: #263445;
     }
-    header {
-      background: #142b45;
-      color: white;
-      padding: 22px;
-    }
-    header h1 { margin: 0; font-size: 25px; }
-    header p { margin: 6px 0 0; color: #cbd8e6; }
-    main {
-      max-width: 850px;
-      margin: 40px auto;
-      padding: 20px;
-    }
-    .panel {
+
+    .login-container {
+      width: 90%;
+      max-width: 420px;
+      padding: 40px 30px;
       background: white;
       border-radius: 14px;
-      padding: 28px;
-      box-shadow: 0 3px 15px #0000000c;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.08);
     }
-    h2 { margin-top: 0; }
-    .status {
-      padding: 14px;
-      border-radius: 8px;
-      background: #edf3fa;
-      margin-top: 20px;
-    }
-    footer {
+
+    h1 {
+      margin: 0;
       text-align: center;
-      padding: 25px;
-      color: #718096;
-      font-size: 13px;
+      font-size: 30px;
+      letter-spacing: 2px;
+      color: #173d63;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #7b8794;
+      margin: 10px 0 35px;
+      font-size: 14px;
+    }
+
+    label {
+      display: block;
+      margin: 18px 0 7px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ccd4dd;
+      border-radius: 7px;
+      font-size: 16px;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #28669b;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 25px;
+      padding: 14px;
+      border: none;
+      border-radius: 7px;
+      background: #173d63;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    #message {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 14px;
+      color: #c0392b;
+      white-space: pre-wrap;
+    }
+
+    #loggedIn {
+      display: none;
+      text-align: center;
+    }
+
+    #loggedIn button {
+      background: #667788;
     }
   </style>
 </head>
+
 <body>
-  <header>
-    <h1>BUS RECORD</h1>
-    <p>バス運用記録管理システム</p>
-  </header>
 
-  <main>
-    <section class="panel">
-      <h2>BUS RECORD</h2>
-      <p>バス車両・運用情報を管理するWebアプリです。</p>
-      <div class="status">
-        アプリの初期画面を準備しています。
-      </div>
-    </section>
-  </main>
+  <div class="login-container">
 
-  <footer>
-    BUS RECORD
-  </footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
-<script>
-  const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_PUBLISHABLE_KEY
-  );
+    <div id="loginArea">
+      <h1>BUS RECORD</h1>
+      <p class="subtitle">バス運用記録システム</p>
 
-  console.log("Supabase接続設定を読み込みました！");
-</script>
+      <form id="loginForm">
+
+        <label for="email">メールアドレス</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="メールアドレスを入力"
+          autocomplete="username"
+          required
+        >
+
+        <label for="password">パスワード</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="パスワードを入力"
+          autocomplete="current-password"
+          required
+        >
+
+        <button type="submit" id="loginButton">
+          ログイン
+        </button>
+
+      </form>
+
+      <p id="message"></p>
+    </div>
+
+    <div id="loggedIn">
+      <h1>BUS RECORD</h1>
+      <p class="subtitle">ログインしました</p>
+      <p id="userEmail"></p>
+      <button id="logoutButton">ログアウト</button>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+
+  <script>
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    const loginForm = document.getElementById("loginForm");
+    const loginButton = document.getElementById("loginButton");
+    const message = document.getElementById("message");
+
+    const loginArea = document.getElementById("loginArea");
+    const loggedIn = document.getElementById("loggedIn");
+    const userEmail = document.getElementById("userEmail");
+
+    function showLoggedIn(email) {
+      loginArea.style.display = "none";
+      loggedIn.style.display = "block";
+      userEmail.textContent = email || "";
+    }
+
+    function showLogin() {
+      loginArea.style.display = "block";
+      loggedIn.style.display = "none";
+    }
+
+    loginForm.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      loginButton.disabled = true;
+      loginButton.textContent = "ログイン中...";
+      message.textContent = "";
+
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      const { data, error } =
+        await supabaseClient.auth.signInWithPassword({
+          email: email,
+          password: password
+        });
+
+      if (error) {
+        message.textContent = "ログインできませんでした。\nメールアドレスとパスワードを確認してください。";
+        console.error(error);
+      } else {
+        showLoggedIn(data.user.email);
+      }
+
+      loginButton.disabled = false;
+      loginButton.textContent = "ログイン";
+    });
+
+    document.getElementById("logoutButton")
+      .addEventListener("click", async function() {
+
+        const { error } = await supabaseClient.auth.signOut();
+
+        if (error) {
+          alert("ログアウトに失敗しました。");
+          console.error(error);
+          return;
+        }
+
+        showLogin();
+      });
+
+    async function checkLogin() {
+      const { data, error } = await supabaseClient.auth.getSession();
+
+      if (error) {
+        console.error(error);
+        return;
+      }
+
+      if (data.session) {
+        showLoggedIn(data.session.user.email);
+      }
+    }
+
+    checkLogin();
+  </script>
+
 </body>
 </html>
