@@ -481,7 +481,18 @@ async function loadBaseData() {
   if (companyResult.error) throw companyResult.error;
   if (depotResult.error) throw depotResult.error;
 
-  companies = companyResult.data || [];
+  const companyOrder = [
+  "東京BRT",
+  "京成バス東京",
+  "京成バス千葉ウエスト",
+  "京成バス千葉セントラル",
+  "京成バス千葉イースト"
+];
+
+companies = (companyResult.data || []).sort((a, b) => {
+  return companyOrder.indexOf(a.name.normalize("NFKC")) -
+         companyOrder.indexOf(b.name.normalize("NFKC"));
+});
   depots = depotResult.data || [];
 
   fillSelect("operationCompany", companies, "会社を選択");
