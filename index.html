@@ -2,357 +2,416 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
-  <title>BUS RECORD</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>BUS RECORD</title>
 
-  <style>
-    * { box-sizing: border-box; }
+<style>
+* { box-sizing: border-box; }
 
-    body {
-      margin: 0;
-      padding: 16px;
-      background: #f3f5f8;
-      color: #222;
-      font-family: Arial, "Noto Sans JP", sans-serif;
-    }
+body {
+  margin: 0;
+  padding: 16px;
+  background: #f3f5f8;
+  color: #222;
+  font-family: Arial, "Noto Sans JP", sans-serif;
+}
 
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
+.container { max-width: 1100px; margin: auto; }
 
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-      gap: 10px;
-    }
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 10px;
+}
 
-    h1 { font-size: 25px; margin: 0; }
-    h2 { font-size: 21px; }
-    h3 { font-size: 17px; }
+h1 { font-size: 25px; margin: 0; }
+h2 { font-size: 21px; }
+h3 { font-size: 17px; }
 
-    .panel {
-      background: white;
-      padding: 20px;
-      border-radius: 12px;
-      margin-bottom: 16px;
-      box-shadow: 0 2px 8px #0000000d;
-    }
+.panel {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px #0000000d;
+}
 
-    button, input, select, textarea {
-      font: inherit;
-      padding: 11px;
-      border: 1px solid #ccc;
-      border-radius: 7px;
-      max-width: 100%;
-    }
+button, input, select, textarea {
+  font: inherit;
+  padding: 11px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  max-width: 100%;
+}
 
-    button {
-      cursor: pointer;
-      background: #2459a6;
-      color: white;
-      border: none;
-      font-weight: bold;
-    }
+button {
+  cursor: pointer;
+  background: #2459a6;
+  color: white;
+  border: none;
+  font-weight: bold;
+}
 
-    button:hover { opacity: .85; }
-    button.secondary { background: #687386; }
-    button.danger { background: #bd4040; }
+button:hover { opacity: .85; }
+button.secondary { background: #687386; }
+button.danger { background: #bd4040; }
 
-    input, select, textarea {
-      background: white;
-      width: 100%;
-    }
+input, select, textarea {
+  background: white;
+  width: 100%;
+}
 
-    label {
-      display: block;
-      font-weight: bold;
-      margin: 12px 0 5px;
-    }
+label {
+  display: block;
+  font-weight: bold;
+  margin: 12px 0 5px;
+}
 
-    .field { margin-bottom: 12px; }
+.field { margin-bottom: 12px; }
 
-    .menu-button {
-      width: 100%;
-      padding: 22px;
-      margin: 7px 0;
-      text-align: left;
-      font-size: 18px;
-    }
+.menu-button {
+  width: 100%;
+  padding: 22px;
+  margin: 7px 0;
+  text-align: left;
+  font-size: 18px;
+}
 
-    .hidden { display: none !important; }
+.hidden { display: none !important; }
 
-    .message {
-      padding: 12px;
-      border-radius: 7px;
-      margin: 10px 0;
-      background: #eaf1fc;
-      white-space: pre-wrap;
-    }
+.message {
+  padding: 12px;
+  border-radius: 7px;
+  margin: 10px 0;
+  background: #eaf1fc;
+  white-space: pre-wrap;
+}
 
-    .error { background: #ffe9e9; color: #a00; }
-    .success { background: #e6f6e9; color: #17632a; }
+.error { background: #ffe9e9; color: #a00; }
+.success { background: #e6f6e9; color: #17632a; }
 
-    .row {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      align-items: end;
-    }
+.row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: end;
+}
 
-    .row > div {
-      flex: 1;
-      min-width: 150px;
-    }
+.row > div { flex: 1; min-width: 150px; }
 
-    .table-wrap {
-      overflow-x: auto;
-      margin-top: 15px;
-    }
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 15px;
+}
 
-    table {
-      border-collapse: collapse;
-      width: 100%;
-      background: white;
-      white-space: nowrap;
-    }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  background: white;
+  white-space: nowrap;
+}
 
-    th, td {
-      border: 1px solid #ddd;
-      padding: 9px;
-      text-align: center;
-      font-size: 13px;
-    }
+th, td {
+  border: 1px solid #ddd;
+  padding: 9px;
+  text-align: center;
+  font-size: 13px;
+}
 
-    th {
-      background: #edf1f7;
-      position: sticky;
-      top: 0;
-    }
+th { background: #edf1f7; }
 
-    .operation-cell {
-      min-width: 85px;
-      vertical-align: top;
-    }
+.operation-cell {
+  min-width: 85px;
+  vertical-align: top;
+}
 
-    .operation-link {
-      display: block;
-      width: 100%;
-      margin: 2px 0;
-      padding: 6px;
-      font-size: 12px;
-    }
+.operation-link {
+  display: block;
+  width: 100%;
+  margin: 2px 0;
+  padding: 6px;
+  font-size: 12px;
+}
 
-    .unregistered {
-      color: #b33;
-      font-weight: bold;
-    }
+.vehicle-entry {
+  width: 100%;
+  background: #f1f5fb;
+  color: #2459a6;
+  border: 1px dashed #9aabc4;
+  font-size: 13px;
+  padding: 9px 5px;
+}
 
-    .muted { color: #777; font-size: 13px; }
+.vehicle-entry:hover { background: #e4edfa; }
 
-    .back-button { margin-bottom: 15px; }
+.vehicle-number {
+  display: block;
+  padding: 5px;
+  margin: 3px 0;
+  background: #edf3fc;
+  border-radius: 5px;
+  color: #222;
+  font-weight: bold;
+}
 
-    @media (max-width: 600px) {
-      body { padding: 10px; }
-      .panel { padding: 14px; }
-      h1 { font-size: 21px; }
-      th, td { padding: 7px; }
-    }
-  </style>
+.unregistered {
+  color: #b33;
+  font-weight: bold;
+}
+
+.muted { color: #777; font-size: 13px; }
+
+.back-button { margin-bottom: 15px; }
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.section-heading h2 { margin: 0; }
+
+.manual-button {
+  white-space: nowrap;
+  padding: 10px 14px;
+}
+
+.manual-panel {
+  background: #f7f8fa;
+  border-radius: 9px;
+  padding: 15px;
+  margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+  body { padding: 10px; }
+  .panel { padding: 14px; }
+  h1 { font-size: 21px; }
+  th, td { padding: 7px; }
+}
+</style>
 </head>
 
 <body>
 <div class="container">
 
-  <header>
-    <h1>BUS RECORD</h1>
-    <button id="logoutButton" class="secondary hidden">ログアウト</button>
-  </header>
+<header>
+  <h1>BUS RECORD</h1>
+  <button id="logoutButton" class="secondary hidden">ログアウト</button>
+</header>
 
-  <!-- ログイン -->
-  <section id="loginArea" class="panel">
-    <h2>ログイン</h2>
+<!-- ログイン -->
+<section id="loginArea" class="panel">
+  <h2>ログイン</h2>
+  <label>メールアドレス</label>
+  <input type="email" id="loginEmail" autocomplete="username">
 
-    <div class="field">
-      <label>メールアドレス</label>
-      <input type="email" id="loginEmail" autocomplete="username">
-    </div>
+  <label>パスワード</label>
+  <input type="password" id="loginPassword" autocomplete="current-password">
 
-    <div class="field">
-      <label>パスワード</label>
-      <input type="password" id="loginPassword" autocomplete="current-password">
-    </div>
+  <br><br>
+  <button id="loginButton">ログイン</button>
+  <button id="forgotButton" class="secondary">パスワードを忘れた場合</button>
+  <div id="loginMessage"></div>
+</section>
 
-    <button id="loginButton">ログイン</button>
-    <button id="forgotButton" class="secondary">パスワードを忘れた場合</button>
-    <div id="loginMessage"></div>
-  </section>
+<!-- パスワード再設定 -->
+<section id="forgotArea" class="panel hidden">
+  <h2>パスワード再設定</h2>
+  <label>メールアドレス</label>
+  <input type="email" id="forgotEmail">
+  <br><br>
+  <button id="sendResetButton">再設定メールを送信</button>
+  <button class="secondary" data-back="loginArea">戻る</button>
+  <div id="forgotMessage"></div>
+</section>
 
-  <!-- パスワード再設定 -->
-  <section id="forgotArea" class="panel hidden">
-    <h2>パスワード再設定</h2>
-    <label>メールアドレス</label>
-    <input type="email" id="forgotEmail">
-    <button id="sendResetButton">再設定メールを送信</button>
-    <button class="secondary" data-back>戻る</button>
-    <div id="forgotMessage"></div>
-  </section>
+<section id="resetArea" class="panel hidden">
+  <h2>新しいパスワード</h2>
+  <label>新しいパスワード</label>
+  <input type="password" id="newPassword">
+  <br><br>
+  <button id="updatePasswordButton">変更する</button>
+  <div id="resetMessage"></div>
+</section>
 
-  <section id="resetArea" class="panel hidden">
-    <h2>新しいパスワード</h2>
-    <label>新しいパスワード</label>
-    <input type="password" id="newPassword">
-    <button id="updatePasswordButton">変更する</button>
-    <div id="resetMessage"></div>
-  </section>
+<!-- メインメニュー -->
+<section id="appArea" class="hidden">
+  <div class="panel">
+    <h2>メインメニュー</h2>
+    <p id="welcomeText" class="muted"></p>
 
-  <!-- メインメニュー -->
-  <section id="appArea" class="hidden">
-    <div class="panel">
-      <h2>メインメニュー</h2>
-      <p id="welcomeText" class="muted"></p>
+    <button class="menu-button" id="operationMenuButton">
+      運用記録
+      <br><small>今日の運用・運用別・車両別</small>
+    </button>
 
-      <button class="menu-button" id="operationMenuButton">
-        運用記録
-        <br><small>運用別・車両別</small>
+    <button class="menu-button hidden" id="adminMenuButton">
+      管理者メニュー
+      <br><small>各種管理</small>
+    </button>
+  </div>
+</section>
+
+<!-- 運用記録メニュー -->
+<section id="operationMenuArea" class="hidden">
+  <button class="secondary back-button" data-back="appArea">← メインメニュー</button>
+  <div class="panel">
+    <h2>運用記録</h2>
+    <button class="menu-button" id="todayButton">今日の運用</button>
+    <button class="menu-button" id="operationButton">運用別</button>
+    <button class="menu-button" id="vehicleTableButton">車両別</button>
+  </div>
+</section>
+
+<!-- 今日の運用 -->
+<section id="todayArea" class="hidden">
+  <button class="secondary back-button" data-back="operationMenuArea">← 戻る</button>
+
+  <div class="panel">
+    <div class="section-heading">
+      <h2>今日の運用</h2>
+      <button id="manualToggleButton" class="manual-button">
+        手動で登録
       </button>
-
-      <button class="menu-button hidden" id="adminMenuButton">
-        管理者メニュー
-        <br><small>各種管理</small>
-      </button>
-    </div>
-  </section>
-
-  <!-- 運用記録メニュー -->
-  <section id="operationMenuArea" class="hidden">
-    <button class="secondary back-button" data-back>← メインメニュー</button>
-
-    <div class="panel">
-      <h2>運用記録</h2>
-      <button class="menu-button" id="operationButton">運用別</button>
-      <button class="menu-button" id="vehicleTableButton">車両別</button>
-    </div>
-  </section>
-
-  <!-- 運用別 -->
-  <section id="operationArea" class="hidden">
-    <button class="secondary back-button" data-back>← 戻る</button>
-
-    <div class="panel">
-      <h2>運用別</h2>
-
-      <div class="field">
-        <label>会社</label>
-        <select id="operationCompany"></select>
-      </div>
-
-      <div class="field">
-        <label>営業所</label>
-        <select id="operationDepot"></select>
-      </div>
-
-      <div class="row">
-        <div>
-          <label>表示する月</label>
-          <input type="month" id="operationMonth">
-        </div>
-        <div>
-          <button id="loadOperationButton">表示</button>
-        </div>
-      </div>
     </div>
 
-    <div class="panel">
-      <h3>運用記録の登録</h3>
+    <p id="todayDateText" class="muted"></p>
 
-      <label>日付</label>
-      <input type="date" id="recordDate">
+    <label>会社</label>
+    <select id="todayCompany"></select>
+
+    <label>営業所</label>
+    <select id="todayDepot"></select>
+
+    <!-- 手動登録フォーム -->
+    <div id="manualPanel" class="manual-panel hidden">
+      <h3>手動で登録</h3>
 
       <label>運用番号</label>
-      <select id="recordOperationNumber"></select>
+      <select id="manualOperationNumber"></select>
 
       <label>車番</label>
-      <input type="text" id="recordVehicleNumber" placeholder="例：1234">
+      <input type="text" id="manualVehicleNumber" placeholder="例：1234">
 
       <label>備考</label>
-      <textarea id="recordRemarks" rows="2"></textarea>
+      <textarea id="manualRemarks" rows="2"></textarea>
 
-      <button id="saveRecordButton">登録する</button>
-      <div id="recordMessage"></div>
+      <br><br>
+      <button id="manualSaveButton">登録する</button>
+      <button id="manualCancelButton" class="secondary">閉じる</button>
+      <div id="manualMessage"></div>
     </div>
+  </div>
 
-    <div class="panel">
-      <h3>運用記録一覧</h3>
-      <div id="operationTable" class="table-wrap"></div>
-    </div>
-  </section>
+  <div class="panel">
+    <h3>運用番号一覧</h3>
+    <p class="muted">車両欄をタップすると車番を入力できます。</p>
+    <div id="todayOperationTable" class="table-wrap"></div>
+    <div id="todayMessage"></div>
+  </div>
+</section>
 
-  <!-- 車両別 -->
-  <section id="operationTableArea" class="hidden">
-    <button class="secondary back-button" data-back>← 戻る</button>
+<!-- 運用別 -->
+<section id="operationArea" class="hidden">
+  <button class="secondary back-button" data-back="operationMenuArea">← 戻る</button>
 
-    <div class="panel">
-      <h2>車両別</h2>
+  <div class="panel">
+    <h2>運用別</h2>
 
-      <label>会社</label>
-      <select id="vehicleCompany"></select>
+    <label>会社</label>
+    <select id="operationCompany"></select>
 
-      <label>営業所</label>
-      <select id="vehicleDepot"></select>
+    <label>営業所</label>
+    <select id="operationDepot"></select>
 
-      <div class="row">
-        <div>
-          <label>開始日</label>
-          <input type="date" id="vehicleStartDate">
-        </div>
-        <div>
-          <label>終了日</label>
-          <input type="date" id="vehicleEndDate">
-        </div>
+    <div class="row">
+      <div>
+        <label>開始日</label>
+        <input type="date" id="operationStartDate">
       </div>
-
-      <button id="loadVehicleTableButton">表示する</button>
+      <div>
+        <label>終了日</label>
+        <input type="date" id="operationEndDate">
+      </div>
     </div>
 
-    <div class="panel">
-      <h3>車両別運用表</h3>
-      <div id="vehicleTable" class="table-wrap"></div>
-    </div>
-  </section>
+    <br>
+    <button id="loadOperationButton">表示</button>
+  </div>
 
-  <!-- 運用詳細 -->
-  <section id="detailArea" class="hidden">
-    <button class="secondary back-button" id="detailBackButton">← 戻る</button>
-    <div class="panel">
-      <h2>運用詳細</h2>
-      <div id="operationDetail"></div>
-    </div>
-  </section>
+  <div class="panel">
+    <h3>運用記録一覧</h3>
+    <div id="operationTable" class="table-wrap"></div>
+  </div>
+</section>
 
-  <!-- 管理者メニュー -->
-  <section id="adminArea" class="hidden">
-    <button class="secondary back-button" data-back>← メインメニュー</button>
-    <div class="panel">
-      <h2>管理者メニュー</h2>
-      <p>管理者専用の機能です。</p>
-      <button class="menu-button" id="vehicleInfoButton">車両情報</button>
-      <p class="muted">その他の管理機能は順次追加します。</p>
-    </div>
-  </section>
+<!-- 車両別 -->
+<section id="operationTableArea" class="hidden">
+  <button class="secondary back-button" data-back="operationMenuArea">← 戻る</button>
 
-  <!-- 車両情報 -->
-  <section id="vehicleInfoArea" class="hidden">
-    <button class="secondary back-button" data-back>← 管理者メニュー</button>
-    <div class="panel">
-      <h2>車両情報</h2>
-      <p>車両情報の登録・編集機能は次の段階で実装します。</p>
+  <div class="panel">
+    <h2>車両別</h2>
+
+    <label>会社</label>
+    <select id="vehicleCompany"></select>
+
+    <label>営業所</label>
+    <select id="vehicleDepot"></select>
+
+    <div class="row">
+      <div>
+        <label>開始日</label>
+        <input type="date" id="vehicleStartDate">
+      </div>
+      <div>
+        <label>終了日</label>
+        <input type="date" id="vehicleEndDate">
+      </div>
     </div>
-  </section>
+
+    <br>
+    <button id="loadVehicleTableButton">表示する</button>
+  </div>
+
+  <div class="panel">
+    <h3>車両別運用表</h3>
+    <div id="vehicleTable" class="table-wrap"></div>
+  </div>
+</section>
+
+<!-- 運用詳細 -->
+<section id="detailArea" class="hidden">
+  <button class="secondary back-button" id="detailBackButton">← 戻る</button>
+  <div class="panel">
+    <h2>運用詳細</h2>
+    <div id="operationDetail"></div>
+  </div>
+</section>
+
+<!-- 管理者メニュー -->
+<section id="adminArea" class="hidden">
+  <button class="secondary back-button" data-back="appArea">← メインメニュー</button>
+  <div class="panel">
+    <h2>管理者メニュー</h2>
+    <button class="menu-button" id="vehicleInfoButton">車両情報</button>
+    <p class="muted">その他の管理機能は順次追加します。</p>
+  </div>
+</section>
+
+<section id="vehicleInfoArea" class="hidden">
+  <button class="secondary back-button" data-back="adminArea">← 管理者メニュー</button>
+  <div class="panel">
+    <h2>車両情報</h2>
+    <p>車両情報の登録・編集機能は次の段階で実装します。</p>
+  </div>
+</section>
 
 </div>
 
@@ -371,6 +430,7 @@ const sections = [
   "resetArea",
   "appArea",
   "operationMenuArea",
+  "todayArea",
   "operationArea",
   "operationTableArea",
   "detailArea",
@@ -385,9 +445,51 @@ let depots = [];
 let operationNumbers = [];
 let currentDetailBack = "operationArea";
 
+const companyOrder = [
+  "東京BRT",
+  "京成バス東京",
+  "京成バス千葉ウエスト",
+  "京成バス千葉セントラル",
+  "京成バス千葉イースト"
+];
+
+const depotOrder = [
+  "葛西臨海営業所",
+  "葛飾営業所",
+  "奥戸営業所",
+  "東雲営業所",
+  "金町営業所",
+  "江戸川営業所",
+  "塩浜営業所",
+  "千鳥営業所",
+  "市川営業所",
+  "松戸営業所",
+  "松戸東営業所",
+  "鎌ヶ谷営業所",
+  "習志野東営業所",
+  "船橋営業所",
+  "習志野西営業所",
+  "高浜営業所",
+  "新都心営業所",
+  "印西営業所",
+  "長沼営業所",
+  "成田営業所",
+  "多古営業所",
+  "銚子営業所",
+  "旭車庫",
+  "成田空港営業所",
+  "佐倉営業所",
+  "四街道営業所",
+  "千葉南営業所",
+  "新港営業所",
+  "千葉東営業所",
+  "成東営業所",
+  "中野営業所"
+];
+
 function showSection(id) {
-  sections.forEach(section => {
-    document.getElementById(section).classList.add("hidden");
+  sections.forEach(s => {
+    document.getElementById(s).classList.add("hidden");
   });
   document.getElementById(id).classList.remove("hidden");
 }
@@ -400,15 +502,9 @@ function message(id, text, type = "") {
 
 function todayString() {
   const d = new Date();
-  return [
-    d.getFullYear(),
-    String(d.getMonth() + 1).padStart(2, "0"),
-    String(d.getDate()).padStart(2, "0")
-  ].join("-");
-}
-
-function monthString() {
-  return todayString().slice(0, 7);
+  return d.getFullYear() + "-" +
+    String(d.getMonth() + 1).padStart(2, "0") + "-" +
+    String(d.getDate()).padStart(2, "0");
 }
 
 function dateList(start, end) {
@@ -437,114 +533,25 @@ function escapeHtml(value) {
   })[c]);
 }
 
-async function enterApp(session) {
-  if (!session) {
-    currentUser = null;
-    document.getElementById("logoutButton").classList.add("hidden");
-    showSection("loginArea");
-    return;
-  }
+function subtractOneMonthPlusOneDay(date) {
+  const d = new Date(date);
+  const originalDay = d.getDate();
 
-  currentUser = session.user;
+  d.setDate(1);
+  d.setMonth(d.getMonth() - 1);
 
-  const { data: profile, error } = await client
-    .from("profiles")
-    .select("display_name, role")
-    .eq("id", currentUser.id)
-    .single();
+  const lastDay = new Date(
+    d.getFullYear(),
+    d.getMonth() + 1,
+    0
+  ).getDate();
 
-  if (error) {
-    message("loginMessage", "ユーザー情報を取得できませんでした。\n" + error.message, "error");
-    return;
-  }
+  d.setDate(Math.min(originalDay, lastDay));
+  d.setDate(d.getDate() + 1);
 
-  currentRole = profile.role || "user";
-
-  document.getElementById("welcomeText").textContent =
-    (profile.display_name || currentUser.email) + " さん";
-
-  document.getElementById("adminMenuButton")
-    .classList.toggle("hidden", currentRole !== "admin");
-
-  document.getElementById("logoutButton").classList.remove("hidden");
-
-  await loadBaseData();
-  showSection("appArea");
-}
-
-async function loadBaseData() {
-  const [companyResult, depotResult] = await Promise.all([
-    client.from("companies").select("id, name").order("name"),
-    client.from("depots").select("id, name, company_id").order("name")
-  ]);
-
-  if (companyResult.error) throw companyResult.error;
-  if (depotResult.error) throw depotResult.error;
-
-  const companyOrder = [
-  "東京BRT",
-  "京成バス東京",
-  "京成バス千葉ウエスト",
-  "京成バス千葉セントラル",
-  "京成バス千葉イースト"
-];
-
-companies = (companyResult.data || []).sort((a, b) => {
-  return companyOrder.indexOf(a.name.normalize("NFKC")) -
-         companyOrder.indexOf(b.name.normalize("NFKC"));
-});
-  
-const depotOrder = [
-  "葛西臨海営業所",
-
-  "葛飾営業所",
-  "奥戸営業所",
-  "東雲営業所",
-  "金町営業所",
-  "江戸川営業所",
-
-  "塩浜営業所",
-  "千鳥営業所",
-  "市川営業所",
-  "松戸営業所",
-  "松戸東営業所",
-  "鎌ヶ谷営業所",
-
-  "習志野東営業所",
-  "船橋営業所",
-  "習志野西営業所",
-  "高浜営業所",
-  "新都心営業所",
-  "印西営業所",
-  "長沼営業所",
-
-  "成田営業所",
-  "多古営業所",
-  "銚子営業所",
-  "旭車庫",
-  "成田空港営業所",
-  "佐倉営業所",
-  "四街道営業所",
-  "千葉南営業所",
-  "新港営業所",
-  "千葉東営業所",
-  "成東営業所",
-  "中野営業所"
-];
-
-depots = (depotResult.data || []).sort((a, b) => {
-  const aIndex = depotOrder.indexOf(a.name);
-  const bIndex = depotOrder.indexOf(b.name);
-
-  return (aIndex === -1 ? 999 : aIndex) -
-         (bIndex === -1 ? 999 : bIndex);
-});
-
-  fillSelect("operationCompany", companies, "会社を選択");
-  fillSelect("vehicleCompany", companies, "会社を選択");
-
-  updateDepotSelect("operationCompany", "operationDepot");
-  updateDepotSelect("vehicleCompany", "vehicleDepot");
+  return d.getFullYear() + "-" +
+    String(d.getMonth() + 1).padStart(2, "0") + "-" +
+    String(d.getDate()).padStart(2, "0");
 }
 
 function fillSelect(id, items, placeholder) {
@@ -570,8 +577,69 @@ function updateDepotSelect(companyId, depotId) {
   fillSelect(depotId, list, "営業所を選択");
 }
 
-async function loadOperationNumbers(depotId) {
-  const select = document.getElementById("recordOperationNumber");
+async function loadBaseData() {
+  const [companyResult, depotResult] = await Promise.all([
+    client.from("companies").select("id, name"),
+    client.from("depots").select("id, name, company_id")
+  ]);
+
+  if (companyResult.error) throw companyResult.error;
+  if (depotResult.error) throw depotResult.error;
+
+  companies = (companyResult.data || []).sort((a, b) =>
+    companyOrder.indexOf(a.name.normalize("NFKC")) -
+    companyOrder.indexOf(b.name.normalize("NFKC"))
+  );
+
+  depots = (depotResult.data || []).sort((a, b) => {
+    const ai = depotOrder.indexOf(a.name);
+    const bi = depotOrder.indexOf(b.name);
+    return (ai === -1 ? 999 : ai) - (bi === -1 ? 999 : bi);
+  });
+
+  fillSelect("todayCompany", companies, "会社を選択");
+  fillSelect("operationCompany", companies, "会社を選択");
+  fillSelect("vehicleCompany", companies, "会社を選択");
+
+  updateDepotSelect("todayCompany", "todayDepot");
+  updateDepotSelect("operationCompany", "operationDepot");
+  updateDepotSelect("vehicleCompany", "vehicleDepot");
+}
+
+async function enterApp(session) {
+  if (!session) {
+    currentUser = null;
+    document.getElementById("logoutButton").classList.add("hidden");
+    showSection("loginArea");
+    return;
+  }
+
+  currentUser = session.user;
+
+  const { data: profile, error } = await client
+    .from("profiles")
+    .select("display_name, role")
+    .eq("id", currentUser.id)
+    .single();
+
+  if (error) throw error;
+
+  currentRole = profile.role || "user";
+
+  document.getElementById("welcomeText").textContent =
+    (profile.display_name || currentUser.email) + " さん";
+
+  document.getElementById("adminMenuButton")
+    .classList.toggle("hidden", currentRole !== "admin");
+
+  document.getElementById("logoutButton").classList.remove("hidden");
+
+  await loadBaseData();
+  showSection("appArea");
+}
+
+async function loadOperationNumbers(depotId, selectId) {
+  const select = document.getElementById(selectId);
   select.innerHTML = "";
 
   const first = document.createElement("option");
@@ -579,77 +647,239 @@ async function loadOperationNumbers(depotId) {
   first.textContent = "運用番号を選択";
   select.appendChild(first);
 
-  if (!depotId) return;
+  if (!depotId) return [];
 
   const { data, error } = await client
     .from("operation_numbers")
-    .select("id, operation_number, first_departure, final_arrival, display_order")
+    .select("id, operation_number, first_departure, final_arrival, display_order, route_id")
     .eq("depot_id", depotId)
     .eq("is_active", true)
     .order("display_order");
 
-  if (error) {
-    message("recordMessage", error.message, "error");
-    return;
-  }
+  if (error) throw error;
 
-  operationNumbers = data || [];
+  const list = data || [];
 
-  operationNumbers.forEach(op => {
+  list.forEach(op => {
     const option = document.createElement("option");
     option.value = op.id;
     option.textContent = op.operation_number;
     select.appendChild(option);
   });
+
+  return list;
 }
 
-async function loadOperationView() {
-  const depotId = document.getElementById("operationDepot").value;
-  const month = document.getElementById("operationMonth").value;
+/* 今日の運用 */
 
-  if (!depotId || !month) {
-    message("recordMessage", "会社・営業所・表示する月を選択してください。", "error");
+async function loadTodayView() {
+  const depotId = document.getElementById("todayDepot").value;
+  const area = document.getElementById("todayOperationTable");
+
+  area.innerHTML = "";
+
+  if (!depotId) {
+    area.textContent = "会社と営業所を選択してください。";
     return;
   }
 
-  await loadOperationNumbers(depotId);
+  let ops;
 
-  const start = month + "-01";
-  const lastDay = new Date(
-    Number(month.slice(0, 4)),
-    Number(month.slice(5, 7)),
-    0
-  ).getDate();
-  const end = month + "-" + String(lastDay).padStart(2, "0");
+  try {
+    ops = await loadOperationNumbers(depotId, "manualOperationNumber");
+  } catch (e) {
+    area.textContent = "運用番号を取得できませんでした。\n" + e.message;
+    return;
+  }
 
-  const { data, error } = await client
+  const today = todayString();
+
+  const { data: records, error } = await client
+    .from("operation_records")
+    .select("id, operation_date, operation_number_id, vehicle_number, remarks")
+    .eq("operation_date", today);
+
+  if (error) {
+    area.textContent = error.message;
+    return;
+  }
+
+  let html = "<table><thead><tr><th>運用番号</th><th>車両</th></tr></thead><tbody>";
+
+  ops.forEach(op => {
+    const matched = (records || []).filter(r =>
+      r.operation_number_id === op.id
+    );
+
+    html += "<tr>";
+    html += "<th>" + escapeHtml(op.operation_number) + "</th>";
+    html += "<td class='operation-cell'>";
+
+    matched.forEach(record => {
+      html += '<div class="vehicle-number">' +
+        escapeHtml(record.vehicle_number) +
+        "</div>";
+    });
+
+    html += '<button class="vehicle-entry" data-op-id="' +
+      escapeHtml(op.id) + '">車番を入力</button>';
+
+    html += "</td></tr>";
+  });
+
+  html += "</tbody></table>";
+
+  area.innerHTML = html;
+
+  area.querySelectorAll("[data-op-id]").forEach(button => {
+    button.addEventListener("click", () => {
+      openInlineVehicleInput(button.dataset.opId, button);
+    });
+  });
+}
+
+function openInlineVehicleInput(operationId, button) {
+  const cell = button.parentElement;
+
+  if (cell.querySelector(".inline-input-area")) return;
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "inline-input-area";
+
+  wrapper.innerHTML = `
+    <input type="text" class="inline-vehicle-input"
+      placeholder="車番を入力">
+    <input type="text" class="inline-remarks-input"
+      placeholder="備考（任意）">
+    <button class="inline-save-button">登録</button>
+    <button class="inline-cancel-button secondary">取消</button>
+  `;
+
+  button.after(wrapper);
+
+  const input = wrapper.querySelector(".inline-vehicle-input");
+  input.focus();
+
+  wrapper.querySelector(".inline-cancel-button")
+    .addEventListener("click", () => wrapper.remove());
+
+  wrapper.querySelector(".inline-save-button")
+    .addEventListener("click", async () => {
+      const vehicleNumber = input.value.trim();
+      const remarks = wrapper.querySelector(".inline-remarks-input").value.trim();
+
+      if (!vehicleNumber) {
+        alert("車番を入力してください。");
+        return;
+      }
+
+      const { error } = await client
+        .from("operation_records")
+        .insert({
+          operation_date: todayString(),
+          operation_number_id: operationId,
+          vehicle_number: vehicleNumber,
+          remarks: remarks || null,
+          created_by: currentUser.id
+        });
+
+      if (error) {
+        alert("登録できませんでした。\n" + error.message);
+        return;
+      }
+
+      await loadTodayView();
+      message("todayMessage", "運用記録を登録しました。", "success");
+    });
+}
+
+async function saveManualRecord() {
+  const operationId = document.getElementById("manualOperationNumber").value;
+  const vehicleNumber = document.getElementById("manualVehicleNumber").value.trim();
+  const remarks = document.getElementById("manualRemarks").value.trim();
+
+  if (!operationId || !vehicleNumber) {
+    message("manualMessage", "運用番号と車番を入力してください。", "error");
+    return;
+  }
+
+  const { error } = await client
+    .from("operation_records")
+    .insert({
+      operation_date: todayString(),
+      operation_number_id: operationId,
+      vehicle_number: vehicleNumber,
+      remarks: remarks || null,
+      created_by: currentUser.id
+    });
+
+  if (error) {
+    message("manualMessage", "登録できませんでした。\n" + error.message, "error");
+    return;
+  }
+
+  document.getElementById("manualVehicleNumber").value = "";
+  document.getElementById("manualRemarks").value = "";
+
+  document.getElementById("manualPanel").classList.add("hidden");
+  await loadTodayView();
+  message("todayMessage", "運用記録を登録しました。", "success");
+}
+
+/* 運用別 */
+
+async function loadOperationView() {
+  const depotId = document.getElementById("operationDepot").value;
+  const start = document.getElementById("operationStartDate").value;
+  const end = document.getElementById("operationEndDate").value;
+
+  const area = document.getElementById("operationTable");
+
+  if (!depotId || !start || !end) {
+    area.textContent = "会社・営業所・期間を選択してください。";
+    return;
+  }
+
+  if (start > end) {
+    area.textContent = "開始日は終了日以前にしてください。";
+    return;
+  }
+
+  let ops;
+
+  try {
+    ops = await loadOperationNumbers(depotId, "manualOperationNumber");
+  } catch (e) {
+    area.textContent = e.message;
+    return;
+  }
+
+  const { data: records, error } = await client
     .from("operation_records")
     .select("id, operation_date, operation_number_id, vehicle_number, remarks")
     .gte("operation_date", start)
     .lte("operation_date", end);
 
   if (error) {
-    document.getElementById("operationTable").textContent = error.message;
+    area.textContent = error.message;
     return;
   }
 
-  const records = data || [];
-  const numbers = operationNumbers;
-
   const dates = dateList(start, end);
+
   let html = "<table><thead><tr><th>運用番号</th>";
 
   dates.forEach(date => {
-    html += "<th>" + date.slice(8, 10) + "</th>";
+    html += "<th>" + date.slice(5).replace("-", "/") + "</th>";
   });
 
   html += "</tr></thead><tbody>";
 
-  numbers.forEach(op => {
+  ops.forEach(op => {
     html += "<tr><th>" + escapeHtml(op.operation_number) + "</th>";
 
     dates.forEach(date => {
-      const matched = records.filter(r =>
+      const matched = (records || []).filter(r =>
         r.operation_number_id === op.id &&
         r.operation_date === date
       );
@@ -659,7 +889,7 @@ async function loadOperationView() {
       matched.forEach(record => {
         html += '<div><strong>' +
           escapeHtml(record.vehicle_number) +
-          '</strong></div>';
+          "</strong></div>";
       });
 
       html += "</td>";
@@ -669,60 +899,25 @@ async function loadOperationView() {
   });
 
   html += "</tbody></table>";
-
-  document.getElementById("operationTable").innerHTML =
-    html || "表示できる運用番号がありません。";
+  area.innerHTML = html;
 }
 
-async function saveRecord() {
-  const depotId = document.getElementById("operationDepot").value;
-  const date = document.getElementById("recordDate").value;
-  const operationId = document.getElementById("recordOperationNumber").value;
-  const vehicleNumber = document.getElementById("recordVehicleNumber").value.trim();
-  const remarks = document.getElementById("recordRemarks").value.trim();
-
-  if (!depotId || !date || !operationId || !vehicleNumber) {
-    message("recordMessage", "営業所・日付・運用番号・車番を入力してください。", "error");
-    return;
-  }
-
-  const { error } = await client
-    .from("operation_records")
-    .insert({
-      operation_date: date,
-      operation_number_id: operationId,
-      vehicle_number: vehicleNumber,
-      remarks: remarks || null,
-      created_by: currentUser.id
-    });
-
-  if (error) {
-    message("recordMessage", "登録できませんでした。\n" + error.message, "error");
-    return;
-  }
-
-  message("recordMessage", "運用記録を登録しました。", "success");
-
-  document.getElementById("recordVehicleNumber").value = "";
-  document.getElementById("recordRemarks").value = "";
-
-  await loadOperationView();
-}
+/* 車両別 */
 
 async function loadVehicleView() {
   const depotId = document.getElementById("vehicleDepot").value;
   const start = document.getElementById("vehicleStartDate").value;
   const end = document.getElementById("vehicleEndDate").value;
 
+  const area = document.getElementById("vehicleTable");
+
   if (!depotId || !start || !end) {
-    document.getElementById("vehicleTable").textContent =
-      "会社・営業所・開始日・終了日を選択してください。";
+    area.textContent = "会社・営業所・開始日・終了日を選択してください。";
     return;
   }
 
   if (start > end) {
-    document.getElementById("vehicleTable").textContent =
-      "開始日は終了日以前の日付にしてください。";
+    area.textContent = "開始日は終了日以前にしてください。";
     return;
   }
 
@@ -736,8 +931,7 @@ async function loadVehicleView() {
   );
 
   if (vehicleError) {
-    document.getElementById("vehicleTable").textContent =
-      "車番を取得できませんでした。\n" + vehicleError.message;
+    area.textContent = vehicleError.message;
     return;
   }
 
@@ -748,17 +942,17 @@ async function loadVehicleView() {
     .lte("operation_date", end);
 
   if (recordError) {
-    document.getElementById("vehicleTable").textContent = recordError.message;
+    area.textContent = recordError.message;
     return;
   }
 
   const { data: operations, error: operationError } = await client
     .from("operation_numbers")
-    .select("id, depot_id, operation_number, first_departure, final_arrival, route_id")
+    .select("id, depot_id, operation_number")
     .eq("depot_id", depotId);
 
   if (operationError) {
-    document.getElementById("vehicleTable").textContent = operationError.message;
+    area.textContent = operationError.message;
     return;
   }
 
@@ -769,6 +963,12 @@ async function loadVehicleView() {
   const dates = dateList(start, end);
   const vehicles = vehicleData || [];
 
+  vehicles.sort((a, b) =>
+    String(a.vehicle_number).localeCompare(String(b.vehicle_number), "ja", {
+      numeric: true
+    })
+  );
+
   let html = "<table><thead><tr><th>車番</th>";
 
   dates.forEach(date => {
@@ -776,12 +976,6 @@ async function loadVehicleView() {
   });
 
   html += "</tr></thead><tbody>";
-
-  vehicles.sort((a, b) =>
-    String(a.vehicle_number).localeCompare(String(b.vehicle_number), "ja", {
-      numeric: true
-    })
-  );
 
   vehicles.forEach(vehicle => {
     html += "<tr><th>" +
@@ -814,19 +1008,16 @@ async function loadVehicleView() {
   });
 
   html += "</tbody></table>";
+  area.innerHTML = html;
 
-  document.getElementById("vehicleTable").innerHTML =
-    html || "該当する車両がありません。";
-
-  document.querySelectorAll("[data-record-id]").forEach(button => {
+  area.querySelectorAll("[data-record-id]").forEach(button => {
     button.addEventListener("click", () => {
-      showOperationDetail(
-        button.dataset.recordId,
-        "operationTableArea"
-      );
+      showOperationDetail(button.dataset.recordId, "operationTableArea");
     });
   });
 }
+
+/* 運用詳細 */
 
 async function showOperationDetail(recordId, backArea) {
   currentDetailBack = backArea;
@@ -838,7 +1029,7 @@ async function showOperationDetail(recordId, backArea) {
     .single();
 
   if (error) {
-    alert("運用記録を取得できませんでした。\n" + error.message);
+    alert(error.message);
     return;
   }
 
@@ -849,7 +1040,7 @@ async function showOperationDetail(recordId, backArea) {
     .single();
 
   if (opError) {
-    alert("運用番号を取得できませんでした。");
+    alert(opError.message);
     return;
   }
 
@@ -875,8 +1066,7 @@ async function showOperationDetail(recordId, backArea) {
       if (pdfs && pdfs.length) {
         pdfHtml = pdfs.map(pdf =>
           "<div>" + escapeHtml(pdf.title) +
-          " (" + escapeHtml(pdf.version_name || "") + ")" +
-          "</div>"
+          " (" + escapeHtml(pdf.version_name || "") + ")</div>"
         ).join("");
       }
     }
@@ -898,33 +1088,44 @@ async function showOperationDetail(recordId, backArea) {
   showSection("detailArea");
 }
 
+/* イベント設定 */
+
 // ログイン
 document.getElementById("loginButton").addEventListener("click", async () => {
   const email = document.getElementById("loginEmail").value.trim();
   const password = document.getElementById("loginPassword").value;
 
   const { data, error } = await client.auth.signInWithPassword({
-    email,
-    password
+    email, password
   });
 
   if (error) {
-    message("loginMessage", "ログインできませんでした。\n" + error.message, "error");
+    message("loginMessage", error.message, "error");
     return;
   }
 
-  await enterApp(data.session);
+  try {
+    await enterApp(data.session);
+  } catch (e) {
+    message("loginMessage", e.message, "error");
+  }
 });
 
 // ログアウト
 document.getElementById("logoutButton").addEventListener("click", async () => {
-  await client.auth.signOut();
+  const { error } = await client.auth.signOut();
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
   currentUser = null;
-  showSection("loginArea");
   document.getElementById("logoutButton").classList.add("hidden");
+  showSection("loginArea");
 });
 
-// パスワード再設定画面
+// パスワード再設定
 document.getElementById("forgotButton").addEventListener("click", () => {
   showSection("forgotArea");
 });
@@ -955,10 +1156,10 @@ document.getElementById("updatePasswordButton").addEventListener("click", async 
   }
 });
 
-// 戻るボタン
+// 戻る
 document.querySelectorAll("[data-back]").forEach(button => {
   button.addEventListener("click", () => {
-    showSection("appArea");
+    showSection(button.dataset.back);
   });
 });
 
@@ -969,6 +1170,20 @@ document.getElementById("detailBackButton").addEventListener("click", () => {
 // メニュー
 document.getElementById("operationMenuButton").addEventListener("click", () => {
   showSection("operationMenuArea");
+});
+
+document.getElementById("todayButton").addEventListener("click", async () => {
+  document.getElementById("todayDateText").textContent =
+    "対象日：" + todayString();
+
+  document.getElementById("manualPanel").classList.add("hidden");
+  document.getElementById("manualToggleButton").textContent = "手動で登録";
+
+  showSection("todayArea");
+
+  if (document.getElementById("todayDepot").value) {
+    await loadTodayView();
+  }
 });
 
 document.getElementById("operationButton").addEventListener("click", () => {
@@ -987,7 +1202,12 @@ document.getElementById("vehicleInfoButton").addEventListener("click", () => {
   if (currentRole === "admin") showSection("vehicleInfoArea");
 });
 
-// 会社選択時に営業所を切り替え
+// 会社・営業所の切り替え
+document.getElementById("todayCompany").addEventListener("change", () => {
+  updateDepotSelect("todayCompany", "todayDepot");
+  document.getElementById("todayOperationTable").innerHTML = "";
+});
+
 document.getElementById("operationCompany").addEventListener("change", () => {
   updateDepotSelect("operationCompany", "operationDepot");
 });
@@ -996,37 +1216,68 @@ document.getElementById("vehicleCompany").addEventListener("change", () => {
   updateDepotSelect("vehicleCompany", "vehicleDepot");
 });
 
-// 営業所変更時
-document.getElementById("operationDepot").addEventListener("change", async () => {
-  await loadOperationNumbers(
-    document.getElementById("operationDepot").value
-  );
+document.getElementById("todayDepot").addEventListener("change", loadTodayView);
+
+// 手動登録フォームの表示・非表示
+document.getElementById("manualToggleButton").addEventListener("click", async () => {
+  const panel = document.getElementById("manualPanel");
+  const isHidden = panel.classList.contains("hidden");
+
+  panel.classList.toggle("hidden", !isHidden);
+
+  document.getElementById("manualToggleButton").textContent =
+    isHidden ? "閉じる" : "手動で登録";
+
+  if (isHidden) {
+    const depotId = document.getElementById("todayDepot").value;
+    if (depotId) {
+      await loadOperationNumbers(depotId, "manualOperationNumber");
+    }
+  }
 });
 
+document.getElementById("manualCancelButton").addEventListener("click", () => {
+  document.getElementById("manualPanel").classList.add("hidden");
+  document.getElementById("manualToggleButton").textContent = "手動で登録";
+});
+
+document.getElementById("manualSaveButton").addEventListener("click", saveManualRecord);
+
+// 運用別・車両別
 document.getElementById("loadOperationButton").addEventListener("click", loadOperationView);
-document.getElementById("saveRecordButton").addEventListener("click", saveRecord);
 document.getElementById("loadVehicleTableButton").addEventListener("click", loadVehicleView);
 
-// 初期設定
-document.getElementById("operationMonth").value = monthString();
-document.getElementById("recordDate").value = todayString();
-document.getElementById("vehicleStartDate").value = monthString() + "-01";
+// 初期日付
+const today = new Date();
+
+document.getElementById("operationStartDate").value =
+  subtractOneMonthPlusOneDay(today);
+
+document.getElementById("operationEndDate").value = todayString();
+
+document.getElementById("vehicleStartDate").value =
+  today.getFullYear() + "-" +
+  String(today.getMonth() + 1).padStart(2, "0") + "-01";
+
 document.getElementById("vehicleEndDate").value = todayString();
 
-// 認証状態の確認
+document.getElementById("todayDateText").textContent =
+  "対象日：" + todayString();
+
+// 認証状態
 client.auth.onAuthStateChange(async (event, session) => {
   if (event === "PASSWORD_RECOVERY") {
     showSection("resetArea");
-    return;
   }
 
   if (event === "SIGNED_OUT") {
     currentUser = null;
-    showSection("loginArea");
     document.getElementById("logoutButton").classList.add("hidden");
+    showSection("loginArea");
   }
 });
 
+// 初期化
 async function initialize() {
   const { data, error } = await client.auth.getSession();
 
@@ -1039,7 +1290,7 @@ async function initialize() {
     try {
       await enterApp(data.session);
     } catch (e) {
-      message("loginMessage", "初期データを取得できませんでした。\n" + e.message, "error");
+      message("loginMessage", e.message, "error");
     }
   } else {
     showSection("loginArea");
