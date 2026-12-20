@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -7,9 +8,7 @@
   <title>BUS RECORD</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -22,7 +21,7 @@
       color: #263445;
     }
 
-    .login-container {
+    .container {
       width: 90%;
       max-width: 420px;
       padding: 40px 30px;
@@ -42,7 +41,7 @@
     .subtitle {
       text-align: center;
       color: #7b8794;
-      margin: 10px 0 35px;
+      margin: 10px 0 30px;
       font-size: 14px;
     }
 
@@ -61,14 +60,9 @@
       font-size: 16px;
     }
 
-    input:focus {
-      outline: none;
-      border-color: #28669b;
-    }
-
     button {
       width: 100%;
-      margin-top: 25px;
+      margin-top: 22px;
       padding: 14px;
       border: none;
       border-radius: 7px;
@@ -84,155 +78,369 @@
       cursor: not-allowed;
     }
 
-    #message {
+    .link-button {
+      background: none;
+      color: #28669b;
+      margin-top: 12px;
+      padding: 8px;
+      font-size: 14px;
+    }
+
+    .message {
       margin-top: 18px;
       text-align: center;
       font-size: 14px;
-      color: #c0392b;
       white-space: pre-wrap;
     }
 
-    #loggedIn {
-      display: none;
-      text-align: center;
-    }
+    .error { color: #c0392b; }
+    .success { color: #25804a; }
 
-    #loggedIn button {
-      background: #667788;
-    }
+    .hidden { display: none; }
   </style>
 </head>
 
 <body>
 
-  <div class="login-container">
+<div class="container">
 
-    <div id="loginArea">
-      <h1>BUS RECORD</h1>
-      <p class="subtitle">バス運用記録システム</p>
+  <h1>BUS RECORD</h1>
+  <p class="subtitle">バス運用記録システム</p>
 
-      <form id="loginForm">
+  <!-- ログイン画面 -->
+  <section id="loginArea">
 
-        <label for="email">メールアドレス</label>
-        <input
-          type="email"
-          id="email"
-          placeholder="メールアドレスを入力"
-          autocomplete="username"
-          required
-        >
+    <form id="loginForm">
+      <label for="email">メールアドレス</label>
+      <input type="email" id="email" required
+        autocomplete="username">
 
-        <label for="password">パスワード</label>
-        <input
-          type="password"
-          id="password"
-          placeholder="パスワードを入力"
-          autocomplete="current-password"
-          required
-        >
+      <label for="password">パスワード</label>
+      <input type="password" id="password" required
+        autocomplete="current-password">
 
-        <button type="submit" id="loginButton">
-          ログイン
-        </button>
+      <button type="submit" id="loginButton">
+        ログイン
+      </button>
+    </form>
 
-      </form>
+    <button class="link-button" id="forgotButton">
+      パスワードを忘れた場合
+    </button>
 
-      <p id="message"></p>
-    </div>
+    <p id="loginMessage" class="message"></p>
 
-    <div id="loggedIn">
-      <h1>BUS RECORD</h1>
-      <p class="subtitle">ログインしました</p>
-      <p id="userEmail"></p>
-      <button id="logoutButton">ログアウト</button>
-    </div>
+  </section>
 
-  </div>
+  <!-- 再設定メール送信画面 -->
+  <section id="forgotArea" class="hidden">
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="config.js"></script>
+    <h2>パスワード再設定</h2>
+    <p>登録済みのメールアドレスを入力してください。</p>
 
-  <script>
-    const supabaseClient = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_PUBLISHABLE_KEY
-    );
+    <form id="forgotForm">
+      <label for="forgotEmail">メールアドレス</label>
+      <input type="email" id="forgotEmail" required>
 
-    const loginForm = document.getElementById("loginForm");
-    const loginButton = document.getElementById("loginButton");
-    const message = document.getElementById("message");
+      <button type="submit" id="forgotSubmit">
+        再設定メールを送信
+      </button>
+    </form>
 
-    const loginArea = document.getElementById("loginArea");
-    const loggedIn = document.getElementById("loggedIn");
-    const userEmail = document.getElementById("userEmail");
+    <button class="link-button" id="backLogin1">
+      ログイン画面に戻る
+    </button>
 
-    function showLoggedIn(email) {
-      loginArea.style.display = "none";
-      loggedIn.style.display = "block";
-      userEmail.textContent = email || "";
+    <p id="forgotMessage" class="message"></p>
+
+  </section>
+
+  <!-- 新しいパスワード設定画面 -->
+  <section id="resetArea" class="hidden">
+
+    <h2>新しいパスワードの設定</h2>
+
+    <form id="resetForm">
+
+      <label for="newPassword">新しいパスワード</label>
+      <input type="password" id="newPassword"
+        minlength="8" required autocomplete="new-password">
+
+      <label for="confirmPassword">新しいパスワード（確認）</label>
+      <input type="password" id="confirmPassword"
+        minlength="8" required autocomplete="new-password">
+
+      <button type="submit" id="resetButton">
+        パスワードを変更する
+      </button>
+
+    </form>
+
+    <p id="resetMessage" class="message"></p>
+
+  </section>
+
+  <!-- ログイン後の確認画面 -->
+  <section id="loggedInArea" class="hidden">
+
+    <h2>ログインしました</h2>
+    <p id="userEmail"></p>
+
+    <button id="logoutButton">ログアウト</button>
+
+  </section>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+
+<script>
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+
+  const sections = [
+    "loginArea",
+    "forgotArea",
+    "resetArea",
+    "loggedInArea"
+  ];
+
+  function showSection(id) {
+    sections.forEach(section => {
+      document.getElementById(section).classList.add("hidden");
+    });
+
+    document.getElementById(id).classList.remove("hidden");
+  }
+
+  function showMessage(id, message, type) {
+    const element = document.getElementById(id);
+    element.textContent = message;
+    element.className = "message " + (type || "");
+  }
+
+  let recoveryMode = false;
+
+  // 認証状態の変化を監視
+  supabaseClient.auth.onAuthStateChange((event, session) => {
+
+    if (event === "PASSWORD_RECOVERY") {
+      recoveryMode = true;
+      showSection("resetArea");
+      return;
     }
 
-    function showLogin() {
-      loginArea.style.display = "block";
-      loggedIn.style.display = "none";
+    if (event === "SIGNED_OUT") {
+      recoveryMode = false;
+      showSection("loginArea");
+      return;
     }
 
-    loginForm.addEventListener("submit", async function(event) {
+    if (event === "SIGNED_IN" && session && !recoveryMode) {
+      document.getElementById("userEmail").textContent =
+        session.user.email;
+
+      showSection("loggedInArea");
+    }
+
+  });
+
+  // ログイン
+  document.getElementById("loginForm")
+    .addEventListener("submit", async (event) => {
+
       event.preventDefault();
 
-      loginButton.disabled = true;
-      loginButton.textContent = "ログイン中...";
-      message.textContent = "";
+      const button = document.getElementById("loginButton");
+      button.disabled = true;
+      button.textContent = "ログイン中...";
+
+      showMessage("loginMessage", "", "");
 
       const email = document.getElementById("email").value;
       const password = document.getElementById("password").value;
 
       const { data, error } =
         await supabaseClient.auth.signInWithPassword({
-          email: email,
+          email,
+          password
+        });
+
+      if (error) {
+        showMessage(
+          "loginMessage",
+          "ログインできませんでした。\n" + error.message,
+          "error"
+        );
+      } else {
+        document.getElementById("userEmail").textContent =
+          data.user.email;
+        showSection("loggedInArea");
+      }
+
+      button.disabled = false;
+      button.textContent = "ログイン";
+    });
+
+  // パスワード再設定画面へ
+  document.getElementById("forgotButton")
+    .addEventListener("click", () => {
+      showMessage("forgotMessage", "", "");
+      showSection("forgotArea");
+    });
+
+  // ログイン画面に戻る
+  document.getElementById("backLogin1")
+    .addEventListener("click", () => {
+      showSection("loginArea");
+    });
+
+  // 再設定メール送信
+  document.getElementById("forgotForm")
+    .addEventListener("submit", async (event) => {
+
+      event.preventDefault();
+
+      const button = document.getElementById("forgotSubmit");
+      button.disabled = true;
+      button.textContent = "送信中...";
+
+      const email = document.getElementById("forgotEmail").value;
+
+      const redirectUrl =
+        window.location.origin + window.location.pathname;
+
+      const { error } =
+        await supabaseClient.auth.resetPasswordForEmail(email, {
+          redirectTo: redirectUrl
+        });
+
+      if (error) {
+        showMessage(
+          "forgotMessage",
+          "メールを送信できませんでした。\n" + error.message,
+          "error"
+        );
+      } else {
+        showMessage(
+          "forgotMessage",
+          "再設定メールを送信しました。\nメール内のリンクを開いてください。",
+          "success"
+        );
+      }
+
+      button.disabled = false;
+      button.textContent = "再設定メールを送信";
+    });
+
+  // 新しいパスワードを登録
+  document.getElementById("resetForm")
+    .addEventListener("submit", async (event) => {
+
+      event.preventDefault();
+
+      const button = document.getElementById("resetButton");
+      button.disabled = true;
+      button.textContent = "変更中...";
+
+      const password =
+        document.getElementById("newPassword").value;
+
+      const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+      if (password !== confirmPassword) {
+        showMessage(
+          "resetMessage",
+          "2つのパスワードが一致しません。",
+          "error"
+        );
+
+        button.disabled = false;
+        button.textContent = "パスワードを変更する";
+        return;
+      }
+
+      if (password.length < 8) {
+        showMessage(
+          "resetMessage",
+          "パスワードは8文字以上にしてください。",
+          "error"
+        );
+
+        button.disabled = false;
+        button.textContent = "パスワードを変更する";
+        return;
+      }
+
+      const { error } =
+        await supabaseClient.auth.updateUser({
           password: password
         });
 
       if (error) {
-        message.textContent = "ログインできませんでした。\nメールアドレスとパスワードを確認してください。";
-        console.error(error);
+        showMessage(
+          "resetMessage",
+          "変更に失敗しました。\n" + error.message,
+          "error"
+        );
       } else {
-        showLoggedIn(data.user.email);
+        recoveryMode = false;
+
+        await supabaseClient.auth.signOut();
+
+        showMessage(
+          "loginMessage",
+          "パスワードを変更しました。\n新しいパスワードでログインしてください。",
+          "success"
+        );
+
+        showSection("loginArea");
       }
 
-      loginButton.disabled = false;
-      loginButton.textContent = "ログイン";
+      button.disabled = false;
+      button.textContent = "パスワードを変更する";
     });
 
-    document.getElementById("logoutButton")
-      .addEventListener("click", async function() {
+  // ログアウト
+  document.getElementById("logoutButton")
+    .addEventListener("click", async () => {
 
-        const { error } = await supabaseClient.auth.signOut();
-
-        if (error) {
-          alert("ログアウトに失敗しました。");
-          console.error(error);
-          return;
-        }
-
-        showLogin();
-      });
-
-    async function checkLogin() {
-      const { data, error } = await supabaseClient.auth.getSession();
+      const { error } = await supabaseClient.auth.signOut();
 
       if (error) {
-        console.error(error);
+        alert("ログアウトに失敗しました。");
         return;
       }
 
-      if (data.session) {
-        showLoggedIn(data.session.user.email);
-      }
+      recoveryMode = false;
+      showSection("loginArea");
+    });
+
+  // 初期画面の確認
+  async function initialize() {
+
+    const { data, error } =
+      await supabaseClient.auth.getSession();
+
+    if (error) {
+      console.error(error);
+      return;
     }
 
-    checkLogin();
-  </script>
+    if (data.session && !recoveryMode) {
+      document.getElementById("userEmail").textContent =
+        data.session.user.email;
+
+      showSection("loggedInArea");
+    }
+  }
+
+  initialize();
+</script>
 
 </body>
 </html>
