@@ -493,7 +493,52 @@ companies = (companyResult.data || []).sort((a, b) => {
   return companyOrder.indexOf(a.name.normalize("NFKC")) -
          companyOrder.indexOf(b.name.normalize("NFKC"));
 });
-  depots = depotResult.data || [];
+  
+const depotOrder = [
+  "葛西臨海営業所",
+
+  "葛飾営業所",
+  "奥戸営業所",
+  "東雲営業所",
+  "金町営業所",
+  "江戸川営業所",
+
+  "塩浜営業所",
+  "千鳥営業所",
+  "市川営業所",
+  "松戸営業所",
+  "松戸東営業所",
+  "鎌ヶ谷営業所",
+
+  "習志野東営業所",
+  "船橋営業所",
+  "習志野西営業所",
+  "高浜営業所",
+  "新都心営業所",
+  "印西営業所",
+  "長沼営業所",
+
+  "成田営業所",
+  "多古営業所",
+  "銚子営業所",
+  "旭車庫",
+  "成田空港営業所",
+  "佐倉営業所",
+  "四街道営業所",
+  "千葉南営業所",
+  "新港営業所",
+  "千葉東営業所",
+  "成東営業所",
+  "中野営業所"
+];
+
+depots = (depotResult.data || []).sort((a, b) => {
+  const aIndex = depotOrder.indexOf(a.name);
+  const bIndex = depotOrder.indexOf(b.name);
+
+  return (aIndex === -1 ? 999 : aIndex) -
+         (bIndex === -1 ? 999 : bIndex);
+});
 
   fillSelect("operationCompany", companies, "会社を選択");
   fillSelect("vehicleCompany", companies, "会社を選択");
