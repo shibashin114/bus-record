@@ -386,8 +386,7 @@
     "operationArea",
     "operationTableArea",
     "adminArea",
-    "vehicleInfoArea",
-    "vehicleSearchArea"
+    "vehicleInfoArea"
   ];
 
   let recoveryMode = false;
@@ -685,15 +684,6 @@
       if (currentRole !== "admin") return;
 
       showSection("vehicleInfoArea");
-    });
-
-  // 車両検索
-  document.getElementById("vehicleSearchButton")
-    .addEventListener("click", () => {
-
-      if (currentRole !== "admin") return;
-
-      showSection("vehicleSearchArea");
     });
 
   // ログアウト
